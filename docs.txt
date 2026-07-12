@@ -1,0 +1,35 @@
+Refunds for cancelled orders are processed back to the original payment method within 5 to 7 business days. For UPI payments, the refund typically reflects within 48 hours, while card refunds depend on the issuing bank's processing time.
+
+If a customer disputes a charge after the order is completed, the outlet manager must raise a dispute ticket from the POS billing screen. Dispute tickets older than 30 days are automatically closed and cannot be reopened.
+
+Partial refunds are supported only for orders that have not been settled in the end-of-day report. Once a day's sales are settled, any adjustment must be recorded as a goodwill credit rather than a refund.
+
+VAT is calculated at the line-item level for all outlets in the UAE region. Each item must be mapped to a tax code, either Standard Rated at 5 percent or Exempt, before invoices can sync to the accounting system.
+
+Invoice-level discounts are prorated across line items before tax calculation. This means a 10 percent bill discount reduces each item's taxable base proportionally, which can cause minor rounding differences of one or two fils.
+
+For Indian outlets, GST is applied as CGST and SGST for intra-state orders and IGST for inter-state delivery orders. The tax breakup is printed separately on the customer receipt.
+
+The kitchen display system refreshes order tickets every 3 seconds. If a ticket does not appear on the KDS, first verify that the order was punched to the correct kitchen station and that the station printer mapping is active.
+
+Thermal receipt printers must be configured with a static IP address on the outlet network. If receipts print garbled characters, the printer codepage should be reset to match the POS regional settings.
+
+Cash drawer mismatches at end of day should be recorded in the shift closure report with a reason code. Mismatches above 500 rupees require manager approval before the shift can be closed.
+
+Table reservations can be taken up to 30 days in advance. A reservation automatically releases the table if the guest does not arrive within 20 minutes of the booked slot, unless the outlet enables extended hold.
+
+To merge two tables during service, both tables must belong to the same section and neither can have a pending KOT. The merged bill shows items grouped by the original table for easy verification.
+
+Aggregator orders from delivery platforms are pushed to the POS through the integration service. If an aggregator order fails to appear, check the integration dashboard for token expiry before restarting the sync service.
+
+Menu items can be marked out of stock from the POS or the management dashboard. Out of stock status set from the POS applies only to the current outlet, while dashboard changes can apply across all outlets in the brand.
+
+The end-of-day settlement report locks all transactions for that business day. Reports can be regenerated for viewing at any time, but the underlying sales data becomes immutable after settlement.
+
+Loyalty points are awarded at 1 point per 100 rupees of net billed amount, excluding taxes and delivery charges. Points expire 12 months after they are earned and expired points cannot be reinstated.
+
+Customers can redeem loyalty points only on dine-in and takeaway orders. Redemption on aggregator delivery orders is not supported because the payment is collected by the platform.
+
+Staff user accounts are locked after 5 consecutive failed login attempts. An outlet administrator can unlock the account from the user management screen, and the lock also clears automatically after 30 minutes.
+
+Daily sales data is streamed to the analytics warehouse every 15 minutes. Dashboard metrics may lag real-time POS data by up to one refresh cycle, so minor mismatches during service hours are expected.
