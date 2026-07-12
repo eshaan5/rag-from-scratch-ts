@@ -157,9 +157,15 @@ Every retrieval system lives on this trade-off. There is no free lunch — only 
 - One paragraph per chunk is a naive strategy that mostly works. It's the first thing to revisit when retrieval is flat.
 - `k` is a recall/precision dial, not a constant. Raising it can't be "free" — it always costs precision, tokens, and attention.
 
-## Next
+## Next: an eval harness
 
-- Threshold the top score and refuse to answer below it.
-- Feed the retrieved chunks to an LLM as context — the "G" in RAG.
-- Try chunking strategies other than split-on-newline.
-- Re-rank the top-`k` with a cross-encoder — the standard way to get recall from a high `k` without paying the precision bill.
+Every number in this README was computed by eyeball. I read the score lists, decided which chunks *should* have matched, and worked out recall and precision by hand. That doesn't survive contact with a second change — the moment I touch the chunking strategy or swap the embedding model, I have no way to know if I made retrieval better or worse.
+
+So the next thing to build on top of this codebase is the smallest possible eval harness:
+
+1. **A labelled set.** A handful of questions, each paired with the chunk IDs that genuinely answer it. For `docs.txt` that's a few lines of JSON — the ground truth for "customer wants their money back" is the three refund/dispute chunks, exactly as argued above.
+2. **Metrics, computed not eyeballed.** Run every question through `retrieve()` and score recall@k and precision@k against the labels. The 67%/60% table above should fall out of a function, not out of me squinting at output.
+3. **A sweep over `k`.** Print the recall/precision curve for k = 1…10. The trade-off currently described in prose becomes a table you can actually read a decision off.
+4. **Then, and only then, change something.** Threshold the low-confidence queries (the `topScore < 0.25` rule). Try a different chunking strategy. Add a cross-encoder re-ranker. Each of those is a hypothesis, and the harness is what turns it into a measured yes or no.
+
+That ordering is the whole point. Retrieval quality is not something you can feel — query 1 *looked* fine until the scores were laid out side by side, and the correct chunk turned out to be losing its slot by 0.011. Without a harness, the next tweak is superstition.
